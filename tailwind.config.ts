@@ -20,14 +20,17 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         
-        // SICTA Brand Colors
-        sicta: {
-          orange: "hsl(var(--sicta-orange))",
-          "orange-light": "hsl(var(--sicta-orange-light))",
-          "orange-dark": "hsl(var(--sicta-orange-dark))",
-          grey: "hsl(var(--sicta-grey))",
-          "grey-light": "hsl(var(--sicta-grey-light))",
-          "grey-dark": "hsl(var(--sicta-grey-dark))",
+        // Mayelia Mobilité Brand Colors
+        mayelia: {
+          turquoise: "hsl(var(--mayelia-turquoise))",
+          "turquoise-light": "hsl(var(--mayelia-turquoise-light))",
+          "turquoise-dark": "hsl(var(--mayelia-turquoise-dark))",
+          blue: "hsl(var(--mayelia-blue))",
+          "blue-light": "hsl(var(--mayelia-blue-light))",
+          "blue-dark": "hsl(var(--mayelia-blue-dark))",
+          grey: "hsl(var(--mayelia-grey))",
+          "grey-light": "hsl(var(--mayelia-grey-light))",
+          "grey-dark": "hsl(var(--mayelia-grey-dark))",
         },
         
         primary: {

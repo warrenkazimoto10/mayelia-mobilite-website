@@ -1,44 +1,32 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Calendar, MapPin, Shield, Users } from "lucide-react";
-import slider1 from "@/assets/slider-1-inspection-center.jpg";
-import slider2 from "@/assets/slider-2-mobile-unit.jpg";
-import slider3 from "@/assets/slider-3-road-safety.jpg";
+import slider1 from "@/assets/slider1.png";
+import slider2 from "@/assets/slider2.png";
+import slider3 from "@/assets/slider3_v2.png";
 import { motion, AnimatePresence } from "framer-motion";
 
 const slides = [
   {
     image: slider1,
-    title: "SICTA, Filiale de Mayelia Participations",
-    subtitle: "Excellence en contrôle technique automobile",
-    description: "28 agences permanentes et 22 stations temporaires à votre service pour garantir votre sécurité routière en Côte d'Ivoire.",
-    cta: "Réserver un contrôle",
-    stats: [
-      { icon: Shield, value: "28", label: "Agences permanentes" },
-      { icon: Users, value: "1500+", label: "Véhicules contrôlés/jour" }
-    ]
+    title: "Pôle Mobilité",
+    description: "Développement et exploitation de solutions de transport urbain et interurbain. Mise en place de plateformes de gestion de flux de mobilité. Accompagnement des collectivités dans la planification et l’optimisation de leurs systèmes de mobilité. Solutions digitales pour faciliter les déplacements (applications, billettique, suivi en temps réel).",
+    cta: "Découvrir nos services",
+
   },
   {
     image: slider2,
-    title: "Innovation & Mobilité",
-    subtitle: "Solutions techniques avancées",
-    description: "Nos unités mobiles et stations permanentes offrent un service de contrôle technique moderne et conforme aux standards internationaux.",
-    cta: "Trouver une agence",
-    stats: [
-      { icon: MapPin, value: "22", label: "Stations temporaires" },
-      { icon: Shield, value: "123", label: "Points de contrôle" }
-    ]
+    title: "Pôle Identification des documents Sécurisés",
+    description: "Gestion administrative des documents d’identité et de titres sécurisés (cartes de résident, CNI, certificat de résidence, cartes consulaires). Solutions technologiques de biométrie et d’identification électronique. Externalisation des services administratifs pour les ambassades etc...",
+    cta: "En savoir plus",
+    stats: []
   },
   {
     image: slider3,
-    title: "Sécurité Routière Garantie",
-    subtitle: "Votre partenaire de confiance depuis 1974",
-    description: "Leader du contrôle technique en Afrique de l'Ouest, certifié ISO 9001:2015, au service de la sécurité routière ivoirienne.",
-    cta: "En savoir plus",
-    stats: [
-      { icon: Calendar, value: "50+", label: "Années d'expérience" },
-      { icon: Shield, value: "100%", label: "Conformité réglementaire" }
-    ]
+    title: "Pôle Aménagement et  Gestion d'espaces publics",
+    description: "Aménagement et modernisation d’espaces publics et commerciaux. Conception et gestion de marchés modernes (sécurité, hygiène, digitalisation des paiements).Développement de solutions de gestion intégrée des espaces marchands et de stationnement. Valorisation des infrastructures urbaines pour un meilleur cadre de vie.",
+    cta: "Découvrir nos solutions",
+    stats: []
   }
 ];
 
@@ -48,7 +36,7 @@ const HeroSlider = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    }, 15000);
 
     return () => clearInterval(timer);
   }, []);
@@ -66,7 +54,7 @@ const HeroSlider = () => {
   };
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section className="relative min-h-[60vh] sm:min-h-[70vh] lg:h-screen w-full overflow-hidden">
       {/* Slides */}
       <AnimatePresence mode="wait">
         {slides.map((slide, index) => (
@@ -94,42 +82,25 @@ const HeroSlider = () => {
               {/* Content */}
               <div className="relative z-20 h-full flex items-center">
                 <div className="container mx-auto px-4 lg:px-8">
-                  <div className="max-w-2xl text-white">
+                  <div className="max-w-4xl text-white">
                     <motion.div
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 1, delay: 0.3 }}
                     >
-                      <motion.div 
-                        className="inline-flex items-center space-x-2 bg-primary/90 text-white px-4 py-2 rounded-full text-sm font-medium mb-4 lg:mb-6"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.5 }}
-                      >
-                        <Shield className="h-4 w-4 animate-pulse" />
-                        <span>Contrôle technique agréé</span>
-                      </motion.div>
 
-                      <motion.h1 
-                        className="text-3xl sm:text-4xl lg:text-7xl font-bold leading-tight mb-4 lg:mb-6"
+
+                      <motion.h1
+                        className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-4 lg:mb-6"
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.7, duration: 0.8 }}
                       >
                         {slide.title}
                       </motion.h1>
-                      
-                      <motion.h2 
-                        className="text-lg sm:text-xl lg:text-3xl font-light text-orange-300 mb-6 lg:mb-8"
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.9, duration: 0.8 }}
-                      >
-                        {slide.subtitle}
-                      </motion.h2>
-                      
-                      <motion.p 
-                        className="text-base sm:text-lg lg:text-xl leading-relaxed mb-8 lg:mb-10 text-gray-100"
+
+                      <motion.p
+                        className="text-lg sm:text-xl lg:text-2xl leading-relaxed mb-8 lg:mb-10 text-gray-100"
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 1.1, duration: 0.8 }}
@@ -138,42 +109,33 @@ const HeroSlider = () => {
                       </motion.p>
 
                       {/* Stats */}
-                      <motion.div 
-                        className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:flex lg:flex-wrap lg:gap-8 mb-8 lg:mb-10"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 1.3, duration: 0.8 }}
-                      >
-                        {slide.stats.map((stat, statIndex) => (
-                          <motion.div 
-                            key={statIndex} 
-                            className="flex items-center space-x-3 group"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.3 + statIndex * 0.2 }}
-                            whileHover={{ scale: 1.05 }}
-                          >
-                            <div className="h-10 w-10 lg:h-12 lg:w-12 bg-primary/20 backdrop-blur rounded-full flex items-center justify-center group-hover:bg-primary/40 transition-colors duration-300">
-                              <stat.icon className="h-5 w-5 lg:h-6 lg:w-6 text-orange-300" />
-                            </div>
-                            <div>
-                              <div className="text-2xl lg:text-3xl font-bold">{stat.value}</div>
-                              <div className="text-xs lg:text-sm text-gray-300">{stat.label}</div>
-                            </div>
-                          </motion.div>
-                        ))}
-                      </motion.div>
-
-                      {/* CTA */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.7, duration: 0.6 }}
-                      >
-                        <Button className="btn-hero text-base lg:text-lg px-6 lg:px-10 py-3 lg:py-6 text-white bg-primary hover:bg-primary/90 cursor-hover">
-                          {slide.cta}
-                        </Button>
-                      </motion.div>
+                      {Array.isArray(slide.stats) && slide.stats.length > 0 && (
+                        <motion.div
+                          className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:flex lg:flex-wrap lg:gap-8 mb-8 lg:mb-10"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1.3, duration: 0.8 }}
+                        >
+                          {slide.stats?.map((stat, statIndex) => (
+                            <motion.div
+                              key={statIndex}
+                              className="flex items-center space-x-3 group"
+                              initial={{ opacity: 0, x: -20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: 1.3 + statIndex * 0.2 }}
+                              whileHover={{ scale: 1.05 }}
+                            >
+                              <div className="h-10 w-10 lg:h-12 lg:w-12 bg-primary/20 backdrop-blur rounded-full flex items-center justify-center group-hover:bg-primary/40 transition-colors duration-300">
+                                <stat.icon className="h-5 w-5 lg:h-6 lg:w-6 text-orange-300" />
+                              </div>
+                              <div>
+                                <div className="text-2xl lg:text-3xl font-bold">{stat.value}</div>
+                                <div className="text-xs lg:text-sm text-gray-300">{stat.label}</div>
+                              </div>
+                            </motion.div>
+                          ))}
+                        </motion.div>
+                      )}
                     </motion.div>
                   </div>
                 </div>
@@ -208,9 +170,8 @@ const HeroSlider = () => {
           <motion.button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all cursor-hover ${
-              index === currentSlide ? "bg-primary" : "bg-white/40 hover:bg-white/60"
-            }`}
+            className={`w-3 h-3 rounded-full transition-all cursor-hover ${index === currentSlide ? "bg-primary" : "bg-white/40 hover:bg-white/60"
+              }`}
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
             animate={{

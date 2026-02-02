@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, MapPin, Calendar } from "lucide-react";
+import { Menu, X, Phone, MapPin, Building2, Shield, Calendar } from "lucide-react";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,28 +11,29 @@ const Header = () => {
     { name: "Accueil", href: "/" },
     { name: "À propos", href: "/a-propos" },
     { name: "Nos services", href: "/services" },
-    { name: "Réseau SICTA", href: "/reseau" },
-    { name: "Actualités", href: "/actualites" },
-    { name: "Réservation", href: "/reservation" },
+    // { name: "Actualités", href: "/actualites" }, // Hidden for now
+    { name: "Carrières", href: "/carrieres" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
       {/* Top contact bar */}
-      <div className="bg-sicta-grey text-white py-2 px-4">
+      <div className="hidden sm:block bg-gradient-to-r from-mayelia-grey to-mayelia-grey-dark text-white py-2 px-4">
         <div className="container mx-auto flex justify-between items-center text-sm">
           <div className="flex items-center space-x-6">
-            <div className="flex items-center space-x-2">
-              <Phone className="h-4 w-4" />
-              <span>+225 27 20 33 44 00</span>
-            </div>
+            
             <div className="flex items-center space-x-2">
               <MapPin className="h-4 w-4" />
-              <span>28 agences permanentes</span>
+              <span className="font-medium">Filiale de Mayelia Participations</span>
             </div>
+            
           </div>
-          <div className="hidden md:block">
-            <span>Contrôle technique automobile - Côte d'Ivoire</span>
+          <div className="hidden md:flex items-center space-x-4">
+            
+            <div className="hidden lg:block">
+              <span className="text-white/80">Mobilité • Identification • Aménagement</span>
+            </div>
           </div>
         </div>
       </div>
@@ -42,33 +42,40 @@ const Header = () => {
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img 
-              src="/logo-sicta.png" 
-              alt="SICTA Logo" 
-              className="h-12 w-auto"
-            />
+          <Link to="/" className="flex items-center group">
+            <div className="relative">
+              <img 
+                src="/LOGO-MOBILITE.png" 
+                alt="Mayelia Mobilité - Solutions innovantes pour l'Afrique" 
+                className="h-12 sm:h-16 w-auto transition-transform duration-300 group-hover:scale-105"
+              />
+              {/* Effet de brillance au survol */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-6">
             {navigationLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-sicta-grey hover:text-primary transition-colors duration-200 font-medium"
+                className="text-mayelia-grey hover:text-primary transition-all duration-200 font-medium relative group"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
               </Link>
             ))}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button className="btn-hero">
-              <Calendar className="h-4 w-4 mr-2" />
-              Prendre rendez-vous
-            </Button>
+          {/* CTA Button - Réservation */}
+          <div className="hidden lg:flex items-center">
+          {/* <Link to="/booking">
+              <button className="flex items-center space-x-2 px-5 py-2 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <Calendar className="h-4 w-4" />
+                <span>Réservation</span>
+              </button>
+            </Link>*/}
           </div>
 
           {/* Mobile menu button */}
@@ -78,9 +85,9 @@ const Header = () => {
             aria-label="Toggle menu"
           >
             {isMenuOpen ? (
-              <X className="h-6 w-6 text-sicta-grey" />
+              <X className="h-6 w-6 text-mayelia-grey" />
             ) : (
-              <Menu className="h-6 w-6 text-sicta-grey" />
+              <Menu className="h-6 w-6 text-mayelia-grey" />
             )}
           </button>
         </div>
@@ -93,16 +100,20 @@ const Header = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-sicta-grey hover:text-primary transition-colors duration-200 font-medium py-2 block"
+                  className="text-mayelia-grey hover:text-primary transition-colors duration-200 font-medium py-2 block"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}
                 </Link>
               ))}
-              <Button className="btn-hero mt-4 w-full">
-                <Calendar className="h-4 w-4 mr-2" />
-                Prendre rendez-vous
-              </Button>
+              <div className="mt-4 pt-4 border-t border-border">
+                {/* <Link to="/booking" onClick={() => setIsMenuOpen(false)}>
+                  <button className="w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                    <Calendar className="h-4 w-4" />
+                    <span>Réservation</span>
+                  </button>
+                </Link>*/}
+              </div>
             </div>
           </div>
         )}

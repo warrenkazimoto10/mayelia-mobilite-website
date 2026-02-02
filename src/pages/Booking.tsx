@@ -377,7 +377,7 @@ const Booking = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button className="btn-hero">
-              Appeler le support
+              Appelez le support
             </Button>
             <Button variant="outline">
               Chat en ligne

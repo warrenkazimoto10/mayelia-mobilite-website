@@ -1,311 +1,419 @@
-import { Shield, Users, Award, Globe, Calendar, CheckCircle } from "lucide-react";
+import { Shield, Users, Award, Globe, Calendar, CheckCircle, Car, FileText, Building, Target, Heart, Lightbulb, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import timeline1974 from "@/assets/timeline-1974-modern.jpg";
-import timeline2024 from "@/assets/timeline-2024-modern.jpg";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
+import aboutHero from "@/assets/about-hero.png";
+import mobileUnit from "@/assets/mobile-inspection-unit.jpg";
+import networkMap from "@/assets/network-map-modern.jpg";
+import esmelleImg from "@/assets/equipe/esmelle.png";
+import juleImg from "@/assets/equipe/jule.png";
+import keitaImg from "@/assets/equipe/keita.png";
 
+
+import esmelleImgs from "@/assets/equipe/esmelle.jpeg";
+import juleImgs from "@/assets/equipe/jule.jpeg";
+import keitaImgs from "@/assets/equipe/penda.jpeg";
 const About = () => {
   return (
     <PageTransition>
       <div className="w-full">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/20 py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <Shield className="h-4 w-4" />
-              <span>Filiale de Mayelia Participations</span>
-            </div>
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6">
-              <span className="text-sicta-grey-dark">À propos de</span>{" "}
-              <span className="text-gradient">SICTA</span>
-            </h1>
-            <p className="text-xl text-sicta-grey-light leading-relaxed">
-              Société Ivoirienne de Contrôles Techniques Automobiles et Industriels, 
-              leader du contrôle technique en Afrique de l'Ouest depuis 1974.
-            </p>
-          </div>
-        </div>
-      </section>
+        {/* Hero Section - Centered Design like Services */}
+        <section className="relative bg-gradient-to-br from-primary/10 via-background to-accent/20 py-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5"></div>
+          <div className="absolute top-20 left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-32 h-32 bg-accent/10 rounded-full blur-3xl"></div>
 
-      {/* Historique */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h2 className="text-4xl font-bold text-sicta-grey-dark">Notre Histoire</h2>
-              <div className="space-y-4 text-sicta-grey-light">
-                <p>
-                  En Côte d'Ivoire, la visite technique existe et est obligatoire depuis avril 1959. 
-                  Née en 1974, la SICTA devient en 1990 une société privatisée rachetée par le groupe SGS.
+          <div className="container mx-auto px-4 relative">
+            <div className="max-w-5xl mx-auto text-center">
+
+
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-5xl lg:text-7xl font-bold mb-8"
+              >
+                <span className="text-mayelia-grey-dark">Solutions Innovantes pour</span>{" "}
+                <span className="text-gradient-accent">l'Afrique</span>
+              </motion.h1>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="space-y-6 mb-12"
+              >
+                <p className="text-xl lg:text-2xl text-mayelia-grey-light leading-relaxed max-w-4xl mx-auto">
+                  MAYELIA Mobilité est une filiale du Groupe Mayelia PARTICIPATIONS, spécialisée dans la conception et la mise en œuvre de solutions innovantes visant à améliorer la mobilité, l’organisation urbaine et la gestion des services à forte valeur ajoutée.
                 </p>
-                <p>
-                  La SICTA est aujourd'hui leader du contrôle technique en Afrique et n°5 mondial 
-                  au niveau du Groupe SGS. Pas moins de 1500 véhicules sont contrôlés quotidiennement 
-                  sur l'ensemble du territoire.
-                </p>
-                <p>
-                  Depuis le 25 février 2019, la SICTA est certifiée ISO 9001:2015 par ABS Quality Evaluations. 
-                  En 2024, SICTA rejoint le groupe Mayelia Participations, marquant une nouvelle ère d'innovation 
-                  et d'expansion.
-                </p>
+
+                <div className="flex flex-wrap justify-center gap-4 mt-8">
+                  <div className="flex items-center space-x-2 bg-white/50 px-4 py-2 rounded-full border border-primary/10">
+                    <div className="w-2 h-2 rounded-full bg-primary"></div>
+                    <span className="text-mayelia-grey-dark font-medium">Pôle Mobilité</span>
+                  </div>
+                  <div className="flex items-center space-x-2 bg-white/50 px-4 py-2 rounded-full border border-primary/10">
+                    <div className="w-2 h-2 rounded-full bg-primary"></div>
+                    <span className="text-mayelia-grey-dark font-medium">Pôle Identification</span>
+                  </div>
+                  <div className="flex items-center space-x-2 bg-white/50 px-4 py-2 rounded-full border border-primary/10">
+                    <div className="w-2 h-2 rounded-full bg-primary"></div>
+                    <span className="text-mayelia-grey-dark font-medium">Pôle Aménagement</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="flex flex-col sm:flex-row justify-center gap-4"
+              >
+                <Link to="/services" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg flex items-center justify-center">
+                  Découvrir nos services
+                  <Zap className="ml-2 h-5 w-5" />
+                </Link>
+                <Link to="/contact" className="bg-white text-mayelia-grey-dark border-2 border-border/30 hover:border-primary/30 hover:bg-gray-50 px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center">
+                  Nous contacter
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Notre Mission & Nos Valeurs */}
+        <section className="py-24">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="text-4xl lg:text-5xl font-bold text-mayelia-grey-dark mb-6"
+                >
+                  Notre Vision & Nos Valeurs
+                </motion.h2>
+              </div>
+
+              <div className="grid lg:grid-cols-2 gap-12 items-start">
+                {/* Notre Mission */}
+                <motion.div
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8 }}
+                >
+                  <Card className="bg-white/80 backdrop-blur-sm border border-border/30 p-8 hover:shadow-2xl transition-all duration-500 h-full">
+                    <div className="flex items-center space-x-4 mb-6">
+                      <div className="bg-gradient-to-br from-primary to-accent rounded-2xl p-3">
+                        <Target className="h-8 w-8 text-white" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-mayelia-grey-dark">Notre Vision</h3>
+                    </div>
+                    <p className="text-mayelia-grey-light leading-relaxed mb-4">
+                      Devenir un acteur clé de la mobilité urbaine, de l'identification des documents securisées et de l'amenagement et gestion d'espaces publics en Afrique en offrant des solutions sécurisées et durables qui améliorent la qualité de vie des populations, tout en soutenant la modernisation des services publics et privés, des ambassades et des institutions.
+                    </p>
+
+                  </Card>
+                </motion.div>
+
+                {/* Nos Valeurs */}
+                <motion.div
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8 }}
+                >
+                  <Card className="bg-white/80 backdrop-blur-sm border border-border/30 p-8 hover:shadow-2xl transition-all duration-500 h-full">
+                    <div className="flex items-center space-x-4 mb-6">
+                      <div className="bg-gradient-to-br from-accent to-primary rounded-2xl p-3">
+                        <Heart className="h-8 w-8 text-white" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-mayelia-grey-dark">Nos Valeurs</h3>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <span className="text-mayelia-grey-light">Innovation et excellence technologique</span>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <span className="text-mayelia-grey-light">Développement durable et responsabilité sociale</span>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <span className="text-mayelia-grey-light">Transparence et confiance mutuelle</span>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <span className="text-mayelia-grey-light">Excellence du service client</span>
+                      </div>
+                    </div>
+                  </Card>
+                </motion.div>
               </div>
             </div>
-            
-            <div className="space-y-8">
-              <Card className="card-elevated relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-primary to-sicta-orange-light"></div>
-                <div className="pl-8 pr-6 py-6">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <Calendar className="h-8 w-8 text-primary" />
-                    <h3 className="text-2xl font-semibold">Notre Évolution</h3>
-                  </div>
-                  
-                  <div className="space-y-8">
-                    {/* 1959 */}
-                    <div className="flex items-start space-x-6">
-                      <div className="flex flex-col items-center">
-                        <div className="h-4 w-4 bg-primary rounded-full border-4 border-primary/20"></div>
-                        <div className="w-px h-16 bg-primary/30 mt-2"></div>
-                      </div>
-                      <div className="flex-1 pb-8">
-                        <div className="flex items-center space-x-4 mb-3">
-                          <div className="font-bold text-2xl text-primary">1959</div>
-                          <div className="h-px flex-1 bg-border"></div>
-                        </div>
-                        <h4 className="font-semibold text-sicta-grey-dark mb-2">Début du contrôle technique</h4>
-                        <p className="text-sm text-sicta-grey-light">Obligation du contrôle technique automobile en Côte d'Ivoire selon la réglementation.</p>
-                      </div>
-                    </div>
-
-                    {/* 1974 */}
-                    <div className="flex items-start space-x-6">
-                      <div className="flex flex-col items-center">
-                        <div className="h-4 w-4 bg-primary rounded-full border-4 border-primary/20"></div>
-                        <div className="w-px h-16 bg-primary/30 mt-2"></div>
-                      </div>
-                      <div className="flex-1 pb-8">
-                        <div className="flex items-center space-x-4 mb-3">
-                          <div className="font-bold text-2xl text-primary">1974</div>
-                          <div className="h-px flex-1 bg-border"></div>
-                        </div>
-                        <div className="grid md:grid-cols-3 gap-4 items-center">
-                          <div className="md:col-span-2">
-                            <h4 className="font-semibold text-sicta-grey-dark mb-2">Création de la SICTA</h4>
-                            <p className="text-sm text-sicta-grey-light">Fondation de la Société Ivoirienne de Contrôles Techniques Automobiles et Industriels.</p>
-                          </div>
-                          <div className="relative overflow-hidden rounded-lg">
-                            <img 
-                              src={timeline1974} 
-                              alt="Atelier d'inspection de 1974" 
-                              className="w-full h-20 object-cover"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 1990 */}
-                    <div className="flex items-start space-x-6">
-                      <div className="flex flex-col items-center">
-                        <div className="h-4 w-4 bg-primary rounded-full border-4 border-primary/20"></div>
-                        <div className="w-px h-16 bg-primary/30 mt-2"></div>
-                      </div>
-                      <div className="flex-1 pb-8">
-                        <div className="flex items-center space-x-4 mb-3">
-                          <div className="font-bold text-2xl text-primary">1990</div>
-                          <div className="h-px flex-1 bg-border"></div>
-                        </div>
-                        <h4 className="font-semibold text-sicta-grey-dark mb-2">Rachat par SGS</h4>
-                        <p className="text-sm text-sicta-grey-light">La SICTA devient une société privatisée rachetée par le groupe SGS, leader mondial de l'inspection.</p>
-                      </div>
-                    </div>
-
-                    {/* 2019 */}
-                    <div className="flex items-start space-x-6">
-                      <div className="flex flex-col items-center">
-                        <div className="h-4 w-4 bg-primary rounded-full border-4 border-primary/20"></div>
-                        <div className="w-px h-16 bg-primary/30 mt-2"></div>
-                      </div>
-                      <div className="flex-1 pb-8">
-                        <div className="flex items-center space-x-4 mb-3">
-                          <div className="font-bold text-2xl text-primary">2019</div>
-                          <div className="h-px flex-1 bg-border"></div>
-                        </div>
-                        <h4 className="font-semibold text-sicta-grey-dark mb-2">Certification ISO 9001:2015</h4>
-                        <p className="text-sm text-sicta-grey-light">Certification qualité par ABS Quality Evaluations, garantissant l'excellence de nos services.</p>
-                      </div>
-                    </div>
-
-                    {/* 2024 */}
-                    <div className="flex items-start space-x-6">
-                      <div className="flex flex-col items-center">
-                        <div className="h-4 w-4 bg-sicta-orange-light rounded-full border-4 border-sicta-orange-light/20"></div>
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-4 mb-3">
-                          <div className="font-bold text-2xl text-sicta-orange-light">2024</div>
-                          <div className="h-px flex-1 bg-border"></div>
-                        </div>
-                        <div className="grid md:grid-cols-3 gap-4 items-center">
-                          <div className="md:col-span-2">
-                            <h4 className="font-semibold text-sicta-grey-dark mb-2">Rachat par Mayelia Participations</h4>
-                            <p className="text-sm text-sicta-grey-light">Nouvelle ère d'innovation et d'expansion sous l'égide de Mayelia Participations.</p>
-                          </div>
-                          <div className="relative overflow-hidden rounded-lg">
-                            <img 
-                              src={timeline2024} 
-                              alt="Centre moderne 2024" 
-                              className="w-full h-20 object-cover"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Gouvernance & Valeurs */}
-      <section className="bg-secondary/30 py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-sicta-grey-dark mb-4">Gouvernance & Valeurs</h2>
-            <p className="text-xl text-sicta-grey-light">
-              Sous l'égide de Mayelia Participations, SICTA poursuit sa mission de sécurité routière
-            </p>
-          </div>
+        {/* Notre Équipe */}
+        <section className="py-24 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-16"
+              >
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="card-elevated text-center p-6">
-              <Shield className="h-12 w-12 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3">Sécurité</h3>
-              <p className="text-sicta-grey-light text-sm">
-                Garantir la sécurité routière à travers des contrôles rigoureux 
-                et conformes aux standards internationaux.
-              </p>
-            </Card>
+                <h2 className="text-4xl lg:text-5xl font-bold text-mayelia-grey-dark mb-6">
+                  Notre Équipe
+                </h2>
+                {/* <p className="text-xl text-mayelia-grey-light leading-relaxed max-w-3xl mx-auto">
+                  Une équipe d'experts dédiée à votre réussite
+                </p> */}
+              </motion.div>
 
-            <Card className="card-elevated text-center p-6">
-              <Award className="h-12 w-12 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3">Excellence</h3>
-              <p className="text-sicta-grey-light text-sm">
-                Maintenir les plus hauts standards de qualité et d'innovation 
-                dans nos services de contrôle technique.
-              </p>
-            </Card>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
+                {/* David Fofana */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="group"
+                >
+                  <Card className="bg-white border border-border/30 hover:shadow-2xl transition-all duration-500 overflow-hidden h-full relative">
+                    <div className="aspect-[3/4] bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden relative">
+                      <img src={esmelleImgs} alt="Membre de l'équipe" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      {/* Overlay qui apparaît au hover */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-mayelia-grey-dark via-mayelia-grey-dark/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                        <div className="p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <h3 className="text-xl font-bold mb-2">DOMINIQUE ESMEL</h3>
+                          <p className="text-sm text-white/90 mb-3 leading-relaxed">
+                            Dotée d'une maîtrise des enjeux liés à la mobilité, l'externalisation des services visa, la gestion des documents sécurisés (Carte de résident, Cartes Nationale d'identité, certificat de résidence). Elle assure la direction opérationnelle globale de MAYELIA MOBILITÉ, en garantissant la performance, la qualité de service et la rentabilité des activités. Elle veille à la mise en œuvre des orientations stratégiques définies par la Direction Générale du Groupe et à la coordination efficace des services opérationnels, techniques et commerciaux.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-6 group-hover:hidden transition-opacity duration-300">
+                      <h3 className="text-lg font-bold text-primary mb-2">DOMINIQUE ESMEL</h3>
+                      <p className="text-sm text-mayelia-grey-light leading-relaxed">
+                        CHEFFE DE DEPARTEMENT OPÉRATIONS
 
-            <Card className="card-elevated text-center p-6 sm:col-span-2 lg:col-span-1">
-              <Globe className="h-12 w-12 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3">Innovation</h3>
-              <p className="text-sicta-grey-light text-sm">
-                Développer des solutions techniques avancées pour répondre 
-                aux défis de la mobilité moderne.
-              </p>
-            </Card>
-          </div>
-        </div>
-      </section>
 
-      {/* Partenariat Mayelia */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-sicta-grey-dark mb-4">
-                Partenariat avec Mayelia Participations
-              </h2>
-              <p className="text-xl text-sicta-grey-light">
-                Un nouveau chapitre d'excellence et d'expansion
-              </p>
-            </div>
+                      </p>
+                    </div>
+                  </Card>
+                </motion.div>
 
-            <Card className="card-elevated">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="text-2xl font-semibold mb-4">Vision Stratégique</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Expansion du réseau national et sous-régional
-                      </span>
+                {/* Moustapha Traoré */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="group"
+                >
+                  <Card className="bg-white border border-border/30 hover:shadow-2xl transition-all duration-500 overflow-hidden h-full relative">
+                    <div className="aspect-[3/4] bg-gradient-to-br from-accent/20 to-primary/20 overflow-hidden relative">
+                      <img src={juleImgs} alt="Jule Blanchard Kamonou" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      {/* Overlay qui apparaît au hover */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-mayelia-grey-dark via-mayelia-grey-dark/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                        <div className="p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <h3 className="text-xl font-bold mb-2">JULES KAMONOU</h3>
+                          <p className="text-sm text-white/90 mb-3 leading-relaxed">
+                            Fort de son expérience dans le transport urbain et gestion des documents sécurisés, il assure la planification, la coordination et le pilotage global des activités opérationnelles en veillant à l'efficacité, la qualité de service, la rentabilité et la satisfaction client. Il traduit les orientations stratégiques de la Direction Générale en plans d'actions opérationnels et supervise leur exécution.
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Innovation technologique et digitalisation
-                      </span>
+                    <div className="p-6 group-hover:hidden transition-opacity duration-300">
+                      <h3 className="text-lg font-bold text-primary mb-2">JULES KAMONOU</h3>
+                      <p className="text-sm text-mayelia-grey-light leading-relaxed">
+                        RESPONSABLE DES OPÉRATIONS
+                      </p>
                     </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Renforcement de la souveraineté industrielle
-                      </span>
+                  </Card>
+                </motion.div>
+
+                {/* Dominique Gouvernayre */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="group"
+                >
+                  <Card className="bg-white border border-border/30 hover:shadow-2xl transition-all duration-500 overflow-hidden h-full relative">
+                    <div className="aspect-[3/4] bg-gradient-to-br from-mayelia-turquoise/20 to-primary/20 overflow-hidden relative">
+                      <img src={keitaImgs} alt="KEITA epse DOUMOUYA Peinda" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      {/* Overlay qui apparaît au hover */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-mayelia-grey-dark via-mayelia-grey-dark/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                        <div className="p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <h3 className="text-xl font-bold mb-2">PEINDA DOUMOUYA </h3>
+                          <p className="text-sm text-white/90 mb-3 leading-relaxed">
+                            Dotée d'une bonne expérience en administration, elle est un véritable point focal entre la filiale et les directions supports. Elle assure la gestion administrative, humaine, financière et logistique afin de garantir le bon fonctionnement des services, la conformité des procédures internes et la fluidité des opérations administratives.
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-                
-                <div>
-                  <h3 className="text-2xl font-semibold mb-4">Objectifs Communs</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Amélioration continue de la qualité de service
-                      </span>
+                    <div className="p-6 group-hover:hidden transition-opacity duration-300">
+                      <h3 className="text-lg font-bold text-primary mb-2">PEINDA DOUMOUYA</h3>
+                      <p className="text-sm text-mayelia-grey-light leading-relaxed">
+                        RESPONSABLE ADMINISTRATIVE
+                      </p>
                     </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Développement des compétences locales
-                      </span>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle className="h-5 w-5 text-primary mt-1" />
-                      <span className="text-sicta-grey-light">
-                        Contribution à la sécurité routière nationale
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                  </Card>
+                </motion.div>
+
+                {/* Aya Moukala */}
+                {/* Removed the Aya Moukala card per user request */}
               </div>
-            </Card>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Chiffres Clés */}
-      <section className="bg-primary/5 py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-sicta-grey-dark">Chiffres Clés</h2>
-          </div>
+        {/* Nos trois Pôles d'activitéssvité */}
+        <section className="bg-gradient-to-br from-primary/5 via-background to-accent/5 py-24 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl"></div>
 
-          <div className="grid md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-sicta-grey-light">Années d'expérience</div>
+          <div className="container mx-auto px-4 relative">
+            <div className="text-center mb-16">
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-4xl lg:text-5xl font-bold text-mayelia-grey-dark mb-6"
+              >
+                Nos trois Pôles d'activités
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-xl text-mayelia-grey-light max-w-4xl mx-auto"
+              >
+                Des solutions pour répondre aux défis de l'Afrique moderne
+              </motion.p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">28</div>
-              <div className="text-sicta-grey-light">Agences permanentes</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">1500+</div>
-              <div className="text-sicta-grey-light">Véhicules contrôlés/jour</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">123</div>
-              <div className="text-sicta-grey-light">Points de contrôle</div>
+
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Pôle Mobilité */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="group"
+              >
+                <Card className="bg-white/90 backdrop-blur-sm border border-border/30 hover:border-primary/20 hover:shadow-2xl transition-all duration-500 h-full overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="p-8 relative">
+                    <div className="bg-gradient-to-br from-primary to-mayelia-turquoise-light rounded-2xl p-4 w-fit mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Car className="h-10 w-10 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-mayelia-grey-dark mb-4">Pôle Mobilité</h3>
+                    <p className="text-mayelia-grey-light leading-relaxed mb-6">
+                      Développement et exploitation de solutions de transport urbain et interurbain. Mise en place de plateformes de gestion de flux de mobilité. Accompagnement des collectivités dans la planification et l’optimisation de leurs systèmes de mobilité. Solutions digitales pour faciliter les déplacements (applications, billettique, suivi en temps réel).
+
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Transport urbain </span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Logistique </span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Solutions digitales</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+
+              {/* Pôle Identification */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="group"
+              >
+                <Card className="bg-white/90 backdrop-blur-sm border border-border/30 hover:border-accent/20 hover:shadow-2xl transition-all duration-500 h-full overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="p-8 relative">
+                    <div className="bg-gradient-to-br from-accent to-mayelia-blue-light rounded-2xl p-4 w-fit mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <FileText className="h-10 w-10 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-mayelia-grey-dark mb-4">Pôle Identification des documents sécurisés</h3>
+                    <p className="text-mayelia-grey-light leading-relaxed mb-6">
+                      Gestion administrative des documents d’identité et de titres sécurisés (cartes de résident, CNI, certificat de résidence, cartes consulaires).Solutions technologiques de biométrie et d’identification électronique. Externalisation des services administratifs pour les ambassades, institutions, etc…..
+
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Documents d'identité sécurisés</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Externalisation  de Services Visas</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Biométrie et Sécurisation des données personnelles</span>
+                      </div>
+
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+
+              {/* Pôle Aménagement */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="group"
+              >
+                <Card className="bg-white/90 backdrop-blur-sm border border-border/30 hover:border-mayelia-turquoise/20 hover:shadow-2xl transition-all duration-500 h-full overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-mayelia-turquoise/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="p-8 relative">
+                    <div className="bg-gradient-to-br from-mayelia-turquoise to-mayelia-turquoise-light rounded-2xl p-4 w-fit mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Building className="h-10 w-10 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-mayelia-grey-dark mb-4">Pôle Aménagement et  Gestion d'espaces publics</h3>
+                    <p className="text-mayelia-grey-light leading-relaxed mb-6">
+                      Aménagement et modernisation d’espaces publics et commerciaux. Conception et gestion de marchés modernes (sécurité, hygiène, digitalisation des paiements).Développement de solutions de gestion intégrée des espaces marchands et de stationnement. Valorisation des infrastructures urbaines pour un meilleur cadre de vie.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-mayelia-turquoise flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Aménagement des espaces publics</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-mayelia-turquoise flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Gestion d'espaces publics</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CheckCircle className="h-5 w-5 text-mayelia-turquoise flex-shrink-0" />
+                        <span className="text-sm text-mayelia-grey-light">Digitalisation</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+
       </div>
     </PageTransition>
   );

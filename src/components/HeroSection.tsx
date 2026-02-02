@@ -26,13 +26,13 @@ const HeroSection = () => {
                 <span>Contrôle technique agréé</span>
               </div>
               
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
                 <span className="text-sicta-grey-dark">Sécurité</span>{" "}
                 <span className="text-gradient">routière</span>{" "}
                 <span className="text-sicta-grey-dark">garantie</span>
               </h1>
               
-              <p className="text-xl text-sicta-grey-light leading-relaxed">
+              <p className="text-base sm:text-lg lg:text-xl text-sicta-grey-light leading-relaxed">
                 SICTA, filiale de Mayelia Participations, assure le contrôle technique 
                 automobile en Côte d'Ivoire avec 28 agences permanentes et des solutions 
                 innovantes pour votre sécurité.

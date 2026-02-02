@@ -9,33 +9,49 @@ import {
   Twitter, 
   Linkedin,
   Instagram,
-  Shield
+  Shield,
+  Building2,
+  Download,
+  Users,
+  Award,
+  Calendar,
+  Target
 } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-sicta-grey-dark text-white">
-      <div className="container mx-auto px-4">
+    <footer className="bg-gradient-to-br from-mayelia-grey-dark via-mayelia-grey to-mayelia-grey-light text-white relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-20 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 bg-accent rounded-full blur-3xl"></div>
+      </div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Main Footer Content */}
-        <div className="py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+        <div className="py-10 sm:py-14 lg:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
           {/* Company Info */}
-          <div className="space-y-6">
-            <div className="flex items-center space-x-3">
-              <div className="h-12 w-12 bg-gradient-to-br from-primary to-sicta-orange-light rounded-lg flex items-center justify-center">
-                <Shield className="h-6 w-6 text-white" />
-              </div>
-              <div>
-                <div className="text-xl font-bold">SICTA</div>
-                <div className="text-sm opacity-80">Contrôle Automobile</div>
-              </div>
+          <div className="lg:col-span-2 space-y-6">
+            <div className="flex items-center space-x-4">
+              <img 
+                src="/LOGO-MOBILITE.png" 
+                alt="Mayelia Mobilité Logo" 
+                className="h-16 w-auto"
+              />
             </div>
             
-            <p className="text-gray-300 leading-relaxed">
-              Société Ivoirienne de Contrôle Technique Automobile, filiale de Mayelia Participations. 
-              Leader du contrôle technique en Côte d'Ivoire depuis plus de 20 ans.
+            <p className="text-gray-300 leading-relaxed text-lg text-justify">
+              MAYELIA Mobilité est une filiale du Groupe Mayelia PARTICIPATIONS spécialisée du groupe Mayelia Participations, 
+              qui offre des solutions innovantes pour la mobilité, l'identification documents securisés et l'aménagement 
+              et gestion des espaces publics.
             </p>
+            
+            <div className="flex items-center space-x-2 text-sm text-gray-300">
+              <Building2 className="h-4 w-4" />
+              <span>Filiale Mayelia Participations</span>
+            </div>
             
             <div className="flex space-x-4">
               <Button size="sm" className="bg-white/10 hover:bg-white/20 text-white p-2">
@@ -55,73 +71,24 @@ const Footer = () => {
 
           {/* Services Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-6">Nos Services</h3>
-            <ul className="space-y-3">
+            <h3 className="text-xl font-bold mb-6 text-white">Nos Pôles d'activités</h3>
+            <ul className="space-y-4">
               <li>
-                <Link to="/services/controle-technique" className="text-gray-300 hover:text-primary transition-colors">
-                  Contrôle Technique
+                <Link to="/services/transport-urbain" className="text-gray-300 hover:text-primary transition-colors flex items-center space-x-3">
+                  <Target className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span>Pôle Mobilité</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/civio" className="text-gray-300 hover:text-primary transition-colors">
-                  CIVIO
+                <Link to="/services/documents-identite" className="text-gray-300 hover:text-primary transition-colors flex items-center space-x-3">
+                  <Target className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span>Pôle Identification des documents sécurisés</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/plaques" className="text-gray-300 hover:text-primary transition-colors">
-                  Pose de Plaques
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/jaugeage" className="text-gray-300 hover:text-primary transition-colors">
-                  Jaugeage & Barémage
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/pesee" className="text-gray-300 hover:text-primary transition-colors">
-                  Pesée et Vignettes
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/assistance" className="text-gray-300 hover:text-primary transition-colors">
-                  Assistance & Conseils
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6">Liens Rapides</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/about" className="text-gray-300 hover:text-primary transition-colors">
-                  À propos de SICTA
-                </Link>
-              </li>
-              <li>
-                <Link to="/network" className="text-gray-300 hover:text-primary transition-colors">
-                  Réseau d'agences
-                </Link>
-              </li>
-              <li>
-                <Link to="/appointment" className="text-gray-300 hover:text-primary transition-colors">
-                  Prendre rendez-vous
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="text-gray-300 hover:text-primary transition-colors">
-                  Actualités
-                </Link>
-              </li>
-              <li>
-                <Link to="/faq" className="text-gray-300 hover:text-primary transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-gray-300 hover:text-primary transition-colors">
-                  Contact
+                <Link to="/services/documents-identite" className="text-gray-300 hover:text-primary transition-colors flex items-center space-x-3">
+                  <Target className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span>Pôle Aménagement et Gestion d'espaces publics</span>
                 </Link>
               </li>
             </ul>
@@ -129,14 +96,14 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-6">Contact</h3>
-            <div className="space-y-4">
+            <h3 className="text-xl font-bold mb-6 text-white">Contact</h3>
+            <div className="space-y-6">
               <div className="flex items-start space-x-3">
                 <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-gray-300">
-                    Siège social: Abidjan, Côte d'Ivoire<br />
-                    28 agences permanentes sur le territoire
+                    Marcory Zone 4C, Rue Abli Mathieu 716<br />
+                    26 BP 233 Abidjan 26 – Côte d’Ivoire
                   </p>
                 </div>
               </div>
@@ -144,25 +111,26 @@ const Footer = () => {
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-primary flex-shrink-0" />
                 <div>
-                  <p className="text-gray-300">+225 27 20 33 44 00</p>
-                  <p className="text-sm text-gray-400">Service client</p>
+                  <p className="text-gray-300">+225 07 89 24 60 85</p>
+                  <p className="text-gray-300">Call center : +225 27 21 35 39 39 / 07 05 39 39 39</p>
                 </div>
               </div>
               
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-primary flex-shrink-0" />
                 <div>
-                  <p className="text-gray-300">contact@sicta.ci</p>
+                  <p className="text-gray-300">infos.mobilite@mayelia.com</p>
                   <p className="text-sm text-gray-400">Support général</p>
                 </div>
               </div>
+              
+              
               
               <div className="flex items-start space-x-3">
                 <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-gray-300">
                     Lun - Ven: 7h30 - 17h30<br />
-                    Sam: 8h00 - 12h00
                   </p>
                 </div>
               </div>
@@ -174,7 +142,7 @@ const Footer = () => {
         <div className="border-t border-gray-600 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
-              © {currentYear} SICTA - Société Ivoirienne de Contrôle Technique Automobile. 
+              © {currentYear} Mayelia Mobilité - Solutions innovantes pour l'Afrique. 
               Tous droits réservés.
             </div>
             
@@ -191,9 +159,10 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="mt-4 pt-4 border-t border-gray-700 text-center">
+          <div className="mt-6 pt-6 border-t border-gray-700 text-center">
             <p className="text-gray-400 text-sm">
-              Une société du groupe <span className="text-primary font-medium">Mayelia Participations</span>
+              Une société du groupe <span className="text-primary font-medium">Mayelia Participations</span> • 
+              Innovation Africaine • Solutions pour l'Afrique moderne
             </p>
           </div>
         </div>

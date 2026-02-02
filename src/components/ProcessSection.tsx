@@ -26,13 +26,13 @@ const processSteps = [
 
 const ProcessSection = () => {
   return (
-    <section className="py-20">
+    <section className="py-10 sm:py-14 lg:py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-sicta-grey-dark mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-sicta-grey-dark mb-4">
             Un processus simple et efficace
           </h2>
-          <p className="text-xl text-sicta-grey-light">
+          <p className="text-base sm:text-lg lg:text-xl text-sicta-grey-light">
             Découvrez comment se déroule votre contrôle technique chez SICTA
           </p>
         </div>
@@ -44,6 +44,7 @@ const ProcessSection = () => {
               src={inspectionProcess}
               alt="Processus d'inspection SICTA - Contrôle technique professionnel"
               className="w-full h-80 lg:h-96 object-cover rounded-2xl"
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl"></div>
             
